@@ -29,10 +29,17 @@ function page(k){
  const extras=short?'<h3>How to practise</h3><p>'+lesson[3]+'</p><details><summary>Textbook and adaptations</summary><p>Swami Satyananda Saraswati, <i>Asana Pranayama Mudra Bandha</i>. '+lesson[5]+'</p></details>':'<h3>Session chapters</h3><p class="muted">Choose a chapter to move to that point.</p>'+chap.map(([s,l])=>'<button data-time="'+s+'" class="line chapter">'+l+'<span>'+clock(s)+'</span></button>').join('')
  const splash=short?'':'<button class="splash" aria-label="Play '+names[i]+'"><span class="picture cover'+i+'"></span><span class="open">▶ &nbsp; Play '+lengthText(k)+' session</span></button>'
  const res=stored.times[k]>3?'<button class="btn" data-time="'+stored.times[k]+'">Resume at '+clock(stored.times[k])+'</button>':''
- return '<div class="intro"><a class="back" href="#library">← Practice library</a><div class="headline" style="margin-top:18px"><h1>'+names[i]+'</h1>'+book(k)+'</div><small>'+focus[i]+' &nbsp; · &nbsp; '+lengthText(k)+' &nbsp; · &nbsp; English narration</small><div class="notice"><b>Before you start</b> &nbsp; '+(short?lesson[4]:plan[2])+' '+safety+'</div></div><div class="split"><div class="viewer"><div class="stage"><video class="'+(short?'short':'')+'" aria-label="'+names[i]+'" src="assets/'+k+'.mp4" controls playsinline preload="metadata" poster="assets/'+(short?k+'.jpg':'dawn.png')+'"></video>'+splash+'</div><div class="controls">'+res+'<button class="chip" id="restart">↺ Restart</button><a download href="assets/'+k+'.mp4">Download MP4 ↓</a></div><div class="panel" style="margin-top:22px"><h3>Sound settings</h3><div class="controls">'+menu(i)+'<label><input id="solo" type="checkbox"> Voice only</label><button class="chip" id="silent" aria-pressed="false">Mute all</button></div><div class="controls"><label for="mix">Music level</label><input id="mix" type="range" min="0" max="100" value="66"></div><p class="muted">Downloads include the original soundtrack. Changing the mix switches to separate audio. Unmute the video to restore its original sound.</p></div></div><aside><div class="panel">'+extras+'<details><summary>Transcript</summary><div class="trans">'+lines.map(([s,l])=>'<button class="line" data-time="'+s+'">'+l+'<span>'+clock(s)+'</span></button>').join('')+'</div></details></div>'+(short?'':'<div class="panel"><h3>How often?</h3><p>'+plan[3]+'</p><h3>What the evidence says</h3><p>'+plan[4]+'</p><p class="muted">Sample duration · Clinical review pending</p>'+cite(...plan[6])+'</div>')+'</aside></div>'+row('Explore','More to practise')+cards((short?singles.filter(x=>x!==k).concat('daily'):k==='daily'?singles:['lesson1']))
+ return '<div class="intro"><a class="back" href="#library">← Practice library</a><div class="headline" style="margin-top:18px"><h1>'+names[i]+'</h1>'+book(k)+'</div><small>'+focus[i]+' &nbsp; · &nbsp; '+lengthText(k)+' &nbsp; · &nbsp; English narration</small><div class="notice"><b>Before you start</b> &nbsp; '+(short?lesson[4]:plan[2])+' '+safety+'</div></div><div class="split"><div class="viewer"><div class="stage"><video class="'+(short?'short':'')+'" aria-label="'+names[i]+'" src="assets/'+k+'.mp4" controls playsinline preload="metadata" poster="assets/'+(short?k+'.jpg':'dawn.webp')+'"></video>'+splash+'</div><div class="controls">'+res+'<button class="chip" id="restart">↺ Restart</button><a download href="assets/'+k+'.mp4">Download MP4 ↓</a></div><div class="panel" id="sounds" style="margin-top:22px"><h3>Sound settings</h3><div class="controls">'+menu(i)+'<label><input id="solo" type="checkbox"> Voice only</label><button class="chip" id="silent" aria-pressed="false">Mute all</button></div><div class="controls" id="level"><label for="mix">Music level</label><input id="mix" type="range" min="0" max="100" value="66"></div><p class="muted" id="fixed" hidden>This device sets music and voice to the same level. Use its volume buttons, or choose Voice only.</p><p class="muted">Downloads include the original soundtrack. Changing the mix switches to separate audio. Unmute the video to restore its original sound.</p></div></div><aside><div class="panel">'+extras+'<details><summary>Transcript</summary><div class="trans">'+lines.map(([s,l])=>'<button class="line" data-time="'+s+'">'+l+'<span>'+clock(s)+'</span></button>').join('')+'</div></details></div>'+(short?'':'<div class="panel"><h3>How often?</h3><p>'+plan[3]+'</p><h3>What the evidence says</h3><p>'+plan[4]+'</p><p class="muted">Sample duration · Clinical review pending</p>'+cite(...plan[6])+'</div>')+'</aside></div>'+row('Explore','More to practise')+cards((short?singles.filter(x=>x!==k).concat('daily'):k==='daily'?singles:['lesson1']))
 }
 function evidence(){return head('Editorial notes','Evidence & safety','The textbook informs our movement cues. We use clinical sources to describe possible benefits, limitations and precautions.')+'<div class="split"><section><div class="panel"><h3>Our movement reference</h3><p>Swami Satyananda Saraswati, <i>Asana Pranayama Mudra Bandha</i>. Printed page numbers in the supplied edition.</p><ul><li>Goolf Naman · pp. 25–26</li><li>Mushtika Bandhana · p. 37</li><li>Kehuni Naman · p. 40</li><li>Trikonasana · pp. 152–155</li><li>Natural breathing · p. 372</li></ul><p>We shorten repetitions, use an easier reach, support the forearms for hand movements, and offer chair adaptations. We omit breath retention. The NHS seated exercises inform the chair-based ankle movement.</p></div><div class="panel"><h3>Where the minutes come from</h3><p>Our timing includes setup, instruction and pauses. The videos illustrate possible routines for adults. No particular sequence or number of minutes here is proven to treat a disease.</p><p>'+weekly+'</p></div><div class="panel"><h3>Safety & review</h3><p>'+safety+'</p><p>These videos use simplified animation and synthetic narration. Instructor checks of movement and clinical review of condition-specific guidance are still pending. Follow individual advice from your care team.</p></div></section><div class="panel"><h3>Clinical sources</h3>'+cite(...Object.keys(refs))+'</div></div>'}
+const missing=()=>head('Page not found','We can’t find that page','The link may be mistyped or out of date.')+'<div class="flex"><a class="btn" href="#library">Browse all videos</a><a href="#home">Go to the home page</a></div>'
 let cleanup=()=>{},filter=0
+// Remember scroll position and library filters per history entry, so Back returns to the same place.
+let views={},entry
+try{views=JSON.parse(sessionStorage.getItem('nilaViews'))||{}}catch{}
+history.scrollRestoration='manual'
+function remember(){if(entry)views[entry]={y:scrollY,filter,q:$('input[type=search]')?.value||''}}
+addEventListener('pagehide',()=>{remember();try{sessionStorage.setItem('nilaViews',JSON.stringify(views))}catch{}})
 function mountSound(){
  const a=new Audio(),btn=$('#listen')
  function stop(){a.pause();btn.innerHTML='▶ &nbsp; Listen';$('.wave').classList.remove('playing')}
@@ -42,14 +49,23 @@ function mountSound(){
  cleanup=stop
 }
 function mountVideo(k){
- const v=$('video'),voice=new Audio('assets/'+k+'.m4a'),m=$('#mood'),mix=$('#mix'),solo=$('#solo'),a=new Audio('assets/mood'+m.value+'.mp3')
+ const v=$('video'),voice=new Audio(),m=$('#mood'),mix=$('#mix'),solo=$('#solo'),a=new Audio()
  const splash=$('.splash')
  if(splash){splash.onclick=()=>v.play().catch(()=>splash.remove());v.addEventListener('play',()=>splash.remove(),{once:true})}
  const chap=all('.chapter')
  let custom=false,orig=v.volume,last=-1
  a.loop=true
  let quiet=false
- function levels(){a.volume=quiet||solo.checked?0:mix.value/100*orig;voice.volume=quiet?0:orig}
+ // The separate voice and music files load only once the sound settings are used.
+ function load(){
+  if(!voice.src)voice.src='assets/'+k+'.m4a'
+  if(!a.src.endsWith('mood'+m.value+'.mp3'))a.src='assets/mood'+m.value+'.mp3'
+ }
+ // iPhone and iPad ignore volume changes from web pages, so silence uses muted and the level slider is hidden there.
+ a.volume=.5
+ if(a.volume!==.5){$('#level').hidden=true;$('#fixed').hidden=false}
+ $('#sounds').onpointerdown=$('#sounds').onfocusin=load
+ function levels(){a.muted=quiet||solo.checked;voice.muted=quiet;a.volume=mix.value/100*orig;voice.volume=orig}
  function silentLabel(){$('#silent').textContent=quiet?'Restore sound':'Mute all';$('#silent').setAttribute('aria-pressed',quiet)}
  $('#silent').onclick=()=>{quiet=!quiet;silentLabel();if(custom)levels();else v.muted=quiet}
  function sync(){
@@ -59,8 +75,7 @@ function mountVideo(k){
  }
  function choose(){
   if(!custom){quiet=v.muted;silentLabel();orig=v.volume;custom=true;v.muted=true}
-  if(!a.src.endsWith('mood'+m.value+'.mp3'))a.src='assets/mood'+m.value+'.mp3'
-  levels();sync()
+  load();levels();sync()
  }
  m.onchange=()=>{solo.checked=false;choose()};solo.onchange=choose;mix.oninput=()=>{if(!custom)choose();levels()}
  v.onvolumechange=()=>{if(!custom||!v.muted){quiet=v.muted;silentLabel()}if(custom&&!v.muted){custom=false;voice.pause();a.pause();m.value=keys.indexOf(k);solo.checked=false;mix.value=66}}
@@ -79,12 +94,19 @@ function mountVideo(k){
 }
 function search(){
  const q=$('input[type=search]').value.trim().toLowerCase()
- $('#results').innerHTML=cards(keys.filter((k,i)=>[true,i>=5,i>0&&i<5,timeline[k][0]<360][filter]&&[k,names[i],focus[i],desc[i],i===2?'hypertension':'',i>=5?lessons[i-5][1]:''].join(' ').toLowerCase().includes(q)))
+ $('#results').innerHTML=cards(keys.filter((k,i)=>{
+  const text=[names[i],focus[i],desc[i],keywords[k]].join(' ').toLowerCase()
+  return [true,i>=5,i>0&&i<5,timeline[k][0]<360][filter]&&q.split(/\s+/).every(w=>text.includes(w))
+ }))
 }
+function mark(){all('[data-filter]').forEach(x=>{const on=+x.dataset.filter===filter;x.classList.toggle('selected',on);x.setAttribute('aria-pressed',on)})}
 function render(){
- cleanup();cleanup=()=>{}
+ remember();cleanup();cleanup=()=>{}
+ if(!history.state?.id)history.replaceState({id:Date.now()+'-'+Math.random()},'')
+ entry=history.state.id
+ const view=views[entry]||{y:0,filter:0,q:''}
  const k=location.hash.slice(1)||'home',i=keys.indexOf(k)
- $('#main').innerHTML=i>=0?page(k):k==='library'?library():k==='conditions'?conditions():k==='saved'?settings():k==='evidence'?evidence():homescreen()
+ $('#main').innerHTML=i>=0?page(k):k==='library'?library():k==='conditions'?conditions():k==='saved'?settings():k==='evidence'?evidence():k==='home'?homescreen():missing()
  document.title=(i>=0?names[i]:$('h1').textContent)+' · Nila'
  all('nav a').forEach(a=>a.classList.toggle('active',a.hash==='#'+(i>=0?'library':k)))
  if(i>=0)mountVideo(k)
@@ -94,15 +116,17 @@ function render(){
   $('#clear').onclick=()=>{stored.marks=[];stored.times={};persist();render()}
  }
  if(k==='library'){
-  filter=0;$('input[type=search]').oninput=search
-  all('[data-filter]').forEach(b=>b.onclick=()=>{filter=+b.dataset.filter;all('[data-filter]').forEach(x=>{x.classList.toggle('selected',x===b);x.setAttribute('aria-pressed',x===b)});search()})
+  filter=view.filter;$('input[type=search]').value=view.q;$('input[type=search]').oninput=search
+  all('[data-filter]').forEach(b=>b.onclick=()=>{filter=+b.dataset.filter;mark();search()})
+  mark();if(filter||view.q)search()
  }
  const heroEl=$('.hero')
  if(heroEl&&!matchMedia('(prefers-reduced-motion: reduce)').matches)heroEl.onpointermove=e=>{heroEl.style.setProperty('--dx',((e.clientX/innerWidth)-.5)*12+'px')}
- window.scrollTo({top:0,behavior:'instant'});$('#main').focus({preventScroll:true})
+ window.scrollTo({top:view.y,behavior:'instant'});$('#main').focus({preventScroll:true})
  if('IntersectionObserver' in window){const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');o.unobserve(e.target)}}),{rootMargin:'90px'});all('.tile,.sound,.panel').forEach(e=>{if(e.getBoundingClientRect().top>innerHeight){e.classList.add('reveal');o.observe(e)}})}
  scrollProgress()
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-save]');if(b){const k=b.dataset.save;stored.marks=stored.marks.includes(k)?stored.marks.filter(x=>x!==k):[...stored.marks,k];persist();if(location.hash==='#saved')render();else{b.outerHTML=book(k);$('[data-save="'+k+'"]').focus({preventScroll:true})}}})
+$('.skip').onclick=e=>{e.preventDefault();$('#main').focus({preventScroll:true});scrollTo(0,0)}
 function scrollProgress(){const h=$('.hero');if(h&&scrollY<innerHeight)h.style.setProperty('--dy',Math.min(scrollY*.04,11)+'px');$('#reading').style.width=100*scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)+'%'}
 addEventListener('scroll',scrollProgress,{passive:true});window.onhashchange=render;persist();render()
