@@ -1,0 +1,13 @@
+.evening,.nightroom{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 85% 35%,#4b5278,transparent 56%),linear-gradient(130deg,#112b44,#202243);color:#fcf6e5;margin:24px 0 34px;border-radius:26px;padding:clamp(24px,4vw,55px)}
+.evening{display:flex;align-items:center;justify-content:space-between;text-decoration:none;padding-block:26px}.evening strong{display:block;font:normal clamp(26px,3vw,44px) Georgia;margin:7px 0}.evening small,.nightroom small{color:#fee0ad}.evening b{font-size:24px}.evening span span{font-size:16px}
+.crescent,.moonlit{position:absolute;right:16%;top:50%;transform:translateY(-50%);width:84px;height:84px;border-radius:50%;box-shadow:-16px 10px #ffdb9e;z-index:-1}
+.moonlit{width:135px;height:135px;right:15%;top:34%;box-shadow:-26px 18px #ffe3bc;filter:drop-shadow(0 0 25px #ffc7747d)}
+.evening:before,.nightroom:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 76% 29%,#fff 1px,transparent 2px),radial-gradient(circle at 85% 68%,#ffe7bd 1px,transparent 2px),radial-gradient(circle at 94% 18%,#fff 1px,transparent 2px),radial-gradient(circle at 61% 62%,#fff9 1px,transparent 2px),radial-gradient(circle at 92% 48%,#fff 1px,transparent 2px)}
+.nightroom h1{margin:15px 0}.nightroom p{max-width:min(63%,570px)}.nightroom audio{width:min(580px,100%);display:block;margin:22px 0}.nightroom p:last-child{font-size:14px;color:#e3e2f3}
+.soundChoices{display:flex;flex-wrap:wrap;gap:9px;margin:25px 0 16px}.soundChoices button{font-size:16px;color:white;border:1px solid #fff9;border-radius:40px;padding:10px 17px}.soundChoices [aria-pressed=true]{background:#ffe0ad;color:#152742}
+.coverNew{width:100%;height:100%;object-fit:cover}.tile .art:has(.coverNew){aspect-ratio:16/9}
+[data-entry]{font-size:24px;line-height:1;color:#073f38}.panel .line{gap:16px}.nightroom+details{padding:21px}.nightroom+details p{margin:12px 0}
+@media(max-width:800px){.moonlit,.crescent{width:47px;height:47px;right:12%;top:25px;box-shadow:-9px 7px #ffe3bc}.nightroom p{max-width:100%}.evening span span{display:block;max-width:80%}.nightroom h1{font-size:38px}.soundChoices button{font-size:14px;padding:9px 12px}.evening strong{max-width:82%}.nightroom small{display:block;max-width:75%}.nightroom,.evening{padding:22px 18px}.nightroom:before,.evening:before{opacity:.25}.evening small{font-size:10px}}
+@media(max-width:420px){.crescent,.moonlit{width:32px;height:32px;right:11%;top:24px}.soundChoices{gap:6px}.soundChoices button{padding:8px 10px}}
+
+.nidraJump{display:block;background:#e1eeed;color:#173851;padding:12px 18px;border-radius:24px;margin:24px 0 10px;text-align:left}.nidraJump:hover,.nidraJump:focus-visible{background:#ffe0ad}

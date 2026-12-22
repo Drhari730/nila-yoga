@@ -1,0 +1,21 @@
+@media screen and (prefers-reduced-motion:no-preference){
+body:not(.quiet) header{transition:box-shadow .55s,background-color .55s}
+body.pastTop:not(.quiet) header{box-shadow:0 8px 28px #082f3314}
+body:not(.quiet) :is(.art,.quick a,.paths a,.newgrid a,.tracks button,.panel,.meaning>div,.readgrid article,.edu article,.notice,.aboutHero){position:relative;transition:transform .65s cubic-bezier(.18,.8,.25,1),box-shadow .6s,border-color .5s}
+body:not(.quiet) .hero:before{translate:0 var(--depth,0);scale:1.08}
+body:not(.quiet) :is(.hero,.vista,.sound,.art,.quick a,.paths a,.newgrid a,.tracks button,.panel,.meaning>div,.readgrid article,.edu article,.notice,.aboutHero):after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:radial-gradient(ellipse 235px 180px at var(--lightX,50%) var(--lightY,50%),#a0ffec33,transparent 100%);opacity:0;transition:opacity .55s;z-index:1}
+body:not(.quiet) main .illuminated:after{opacity:1}
+body:not(.quiet) :is(.hero,.vista,.sound,.art).illuminated:after{background:radial-gradient(circle 185px at var(--lightX,50%) var(--lightY,50%),#ffebac40,transparent)}
+body:not(.quiet) .meaning>div{border-radius:18px}
+body:not(.quiet) :is(.chip,.bookmark,.saved,.chapter,.line,.btn,.jump a,summary,.row a,footer a:not(.logo)){transition:translate .32s,background-color .32s,box-shadow .32s,color .32s}
+@media(hover:hover) and (pointer:fine){
+body:not(.quiet) :is(.art,.quick a,.paths a,.newgrid a,.tracks button).illuminated{transform:perspective(950px) translateY(-5px) rotateX(var(--leanX,0deg)) rotateY(var(--leanY,0deg));box-shadow:0 17px 30px -12px #0e514452,0 0 0 1px #75d9c37d}
+body:not(.quiet) :is(.edu article,.panel,.readgrid article,.notice,.meaning>div).illuminated{box-shadow:0 9px 32px -13px #0b584b38;border-color:#71bba6}
+body:not(.quiet) :is(.chip,.bookmark,.saved,.jump a,.row a,footer a:not(.logo)):hover{translate:0 -3px}
+body:not(.quiet) :is(.line,.chapter,summary):hover{translate:3px 0}
+body:not(.quiet) .hero .btn:hover{box-shadow:0 6px 22px #ffca7970}
+}}
+@media (max-width:760px){body:not(.quiet) .hero:before{translate:0 0;scale:1}}
+@media(prefers-reduced-motion:reduce){.tile a:hover .picture,.btn:hover,.quick a:hover,nav a:hover{transform:none!important}}
+body.quiet :is(.tile a:hover .picture,.btn:hover,.quick a:hover,nav a:hover){transform:none!important}
+

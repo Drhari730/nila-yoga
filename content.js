@@ -41,4 +41,5 @@ arthritis:'chair seated sitting knee wrist finger ankle joint pain osteoarthriti
 back:'chair seated sitting spine lumbar backache breathing breath',
 lesson0:'goolf naman foot feet mat floor seated',
 lesson1:'breath pranayama relax calm seated lying',
-lesson2:'trikonasana standing side stretch asana'}
+lesson2:'trikonasana standing side stretch asana',
+flow3:'chair seated',flow7:'chair seated',flow8:'chair seated'}
