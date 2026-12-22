@@ -25,8 +25,8 @@ function catalogue(query='',mode=0){
  const html=shelf.map(([label,title,items])=>{
   let list=items.filter(id=>{
    const v=volumes[id],i=keys.indexOf(id)
-   const words=[label,title,id,...(v?[v.title,v.sub]:[names[i],focus[i],desc[i],i===2?'hypertension':'',i>=5?lessons[i-5][1]:'']),id==='ujjayi'||id==='hare'||id==='nidra'||id==='flow9'||id==='Shavasana'||id==='Bhramari'?'insomnia sleep yoga':''].join(' ').toLowerCase()
-   return words.includes(q)&&[true,id!=='ujjayi'&&id!=='nidra'&&(!!v||i>=5),i>=1&&i<=4||['flow3','flow7','flow8'].includes(id),v?v.duration<360:timeline[id][0]<360][mode]
+   const words=[label,title,id,...(v?[v.title,v.sub]:[names[i],focus[i],desc[i],i>=5?lessons[i-5][1]:'']),keywords[id]||'',id==='ujjayi'||id==='hare'||id==='nidra'||id==='flow9'||id==='Shavasana'||id==='Bhramari'?'insomnia sleep yoga':''].join(' ').toLowerCase()
+   return q.split(/\s+/).every(w=>words.includes(w))&&[true,id!=='ujjayi'&&id!=='nidra'&&(!!v||i>=5),i>=1&&i<=4||['flow3','flow7','flow8'].includes(id),v?v.duration<360:timeline[id][0]<360][mode]
   })
   if(!list.length)return ''
   return `<details class="topic" ${q||mode?'open':''}><summary><span>${title}</span><small>${list.length} videos</small></summary>${title==='Sleep & relaxation'?'<a class="audioLink" href="#sleep">Bedtime audio →</a>':''}${groupCards(list)}</details>`

@@ -67,3 +67,5 @@ body:not(.quiet) .nilaHalo{animation:nilaLight 4s ease-in-out infinite alternate
 @keyframes nilaLight{to{box-shadow:0 0 0 3px #fffaf0,0 0 0 4px #39c4b898,0 0 17px 5px #27dcd95c,0 0 23px 6px #ffd89e52}}
 }
 @media(max-width:480px){.nilaHalo{margin:0 4px}.bar .logo{gap:7px}}
+[hidden]{display:none!important}
+#fixed{margin-top:14px}
