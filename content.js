@@ -33,12 +33,3 @@ arthritis:['Joint stiffness & arthritis','A short chair practice to discuss with
 back:['Persistent low back pain','A supported breathing break for adults already assessed for chronic primary low back pain.','New loss of bladder or bowel control, numbness around the genitals or new weakness in both legs needs emergency assessment. Skip Triangle and ask a physiotherapist to guide movement selection.','Use this only as a comfortable pause. A personalised movement programme should be agreed with your clinician.','WHO includes structured exercise in care for chronic primary low back pain. This breathing break alone is not a rehabilitation programme.',[['settle',1],['breath',2],['rest',1]],['back','red','yoga'],[1]]}
 const safety='Stop for pain, dizziness or unusual breathlessness. Seek emergency help for chest pain, fainting or severe difficulty breathing.'
 const weekly='For most adults, WHO recommends 150–300 minutes of moderate aerobic activity a week, or 75–150 minutes of vigorous activity, or an equivalent combination, plus strengthening on at least two days. These gentle sessions may not reach moderate intensity. Count them separately unless the activity meets that level.'
-const keywords={
-daily:'daily routine mat floor seated standing stretch ankle elbow triangle rest',
-diabetes:'chair seated sitting blood sugar glucose ankle hand elbow',
-pressure:'chair seated sitting hypertension bp heart ankle hand breathing',
-arthritis:'chair seated sitting knee wrist finger ankle joint pain osteoarthritis rheumatoid',
-back:'chair seated sitting spine lumbar backache breathing breath',
-lesson0:'goolf naman foot feet mat floor seated',
-lesson1:'breath pranayama relax calm seated lying',
-lesson2:'trikonasana standing side stretch asana'}
